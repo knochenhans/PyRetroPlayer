@@ -99,8 +99,7 @@ class PlayerBackendLibUADE(PlayerBackend):
         if self.state_ptr:
             libuade.uade_cleanup_state(self.state_ptr)
 
-        if not self.state_ptr:
-            self.state_ptr = libuade.uade_new_state(None)
+        self.state_ptr = libuade.uade_new_state(None)
 
         if not self.state_ptr:
             raise Exception("uade_state is NULL")
@@ -139,6 +138,11 @@ class PlayerBackendLibUADE(PlayerBackend):
     def retrieve_song_info(self) -> None:
         if not self.song:
             return
+
+        self.state_ptr = libuade.uade_new_state(None)
+
+        if not self.state_ptr:
+            raise Exception("uade_state is NULL")
 
         info = libuade.uade_get_song_info(self.state_ptr).contents
 
