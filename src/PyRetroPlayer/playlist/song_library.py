@@ -112,6 +112,7 @@ class SongLibrary:
                                 "dont_add_duplicates", default=False
                             ):
                                 return ""
+                            return row["id"]
                         cur.execute(
                             "SELECT id FROM songs WHERE file_path = ?",
                             (song.file_path,),
