@@ -22,8 +22,7 @@ class SongLibrary:
         self.db_path = db_path
 
         with self.get_connection() as conn:
-            conn.execute(
-                """
+            conn.execute("""
                 CREATE TABLE IF NOT EXISTS songs (
                     id TEXT PRIMARY KEY,
                     file_path TEXT,
@@ -35,8 +34,7 @@ class SongLibrary:
                     sha1 TEXT,
                     custom_metadata TEXT
                 )
-                """
-            )
+                """)
             conn.execute(
                 "CREATE UNIQUE INDEX IF NOT EXISTS idx_songs_file_path ON songs(file_path)"
             )
